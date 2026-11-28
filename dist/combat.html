@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Борт «Гранит» · MIDI</title>
+<link rel="stylesheet" href="./combat.css">
+<main>
+<header>
+  <div class="identity"><h1>Борт «Гранит»</h1><a href="./">← Стыковка</a></div>
+  <div class="connection"><button class="language" type="button">EN / RU</button><button class="audio-start" type="button">Включить звук</button><button id="midi">Подключить MIDI</button><small id="midi-status" role="status">Компьютерная клавиатура и мышь</small></div>
+</header>
+<dialog id="setup" class="panel setup" aria-labelledby="setup-title">
+  <div class="setup-header"><h2 id="setup-title">Перед вылетом</h2><button class="language" type="button">EN / RU</button><button id="close-setup" aria-label="Закрыть меню">×</button></div>
+  <div class="setup-content">
+  <div class="setup-midi"><button id="setup-midi" autofocus>Подключить MIDI</button><small id="setup-midi-status" role="status">Компьютерная клавиатура и мышь</small><button class="audio-start" type="button">Включить звук</button></div>
+  <section aria-labelledby="flight-title">
+  <h3 id="flight-title">Настройка вылета <output id="total"></output></h3>
+  <div class="setup-grid">
+    <label>Дроны <input id="count-drone" type="number" min="0" max="12" value="1"></label>
+    <label>Перехватчики <input id="count-fighter" type="number" min="0" max="12" value="1"></label>
+    <label>Броненосцы <input id="count-heavy" type="number" min="0" max="12" value="1"></label>
+  </div>
+  <div class="presets" aria-label="Предустановки"><button data-counts="1,1,1">Разминка</button><button data-counts="3,3,3">Патруль</button><button data-counts="6,4,2">Рой</button><button data-counts="2,3,6">Тяжёлый налёт</button></div>
+</section>
+  <div class="options">
+    <label><input id="manual-systems" type="checkbox"><span><strong>Системы борта</strong><small>Нагрев и охлаждение орудий.</small></span></label>
+    <label><input id="fuse-damage" type="checkbox"><span><strong>Выбивание предохранителей</strong><small>Попадания могут выбить предохранители. У дрона шанс 10%.</small></span></label>
+  </div>
+  <section class="controller-guide" aria-labelledby="guide-title">
+    <h3 id="guide-title">Как играть на DDJ‑FLX4</h3>
+    <div class="weapon-guides">
+      <article class="weapon-guide">
+        <h4><span class="weapon-icon cannon-icon" aria-hidden="true"></span>Главная пушка</h4>
+        <p class="weapon-role">Против броненосцев. Выстрел во время зарядки пробивает броню и срывает залп.</p>
+        <dl>
+          <div><dt><b class="guide-jog" aria-hidden="true">↔</b>Левый джог</dt><dd>Горизонталь</dd></div>
+          <div><dt><b class="fader" aria-hidden="true">↕</b>Левый фейдер</dt><dd>Вертикаль</dd></div>
+          <div><dt><b class="control-key">CUE</b></dt><dd>Перезарядка</dd></div>
+          <div><dt><b class="control-key">PLAY/PAUSE</b></dt><dd>Выстрел</dd></div>
+        </dl>
+        <div class="repair-guide"><strong>Ремонт</strong><span>Левый пэд 1 · HOT CUE</span></div>
+        <p>Охлаждение · правый пэд 7, BEAT JUMP</p>
+      </article>
+      <article class="weapon-guide">
+        <h4><span class="weapon-icon belt-icon" aria-hidden="true"></span>Пулемёт</h4>
+        <p class="weapon-role">Против перехватчиков. Удерживай цель в рамке и стреляй очередью во время захода.</p>
+        <dl>
+          <div><dt><b class="guide-jog" aria-hidden="true">↔</b>Правый джог</dt><dd>Горизонталь</dd></div>
+          <div><dt><b class="fader" aria-hidden="true">↕</b>Правый фейдер</dt><dd>Вертикаль</dd></div>
+          <div><dt><b class="control-key">CUE</b></dt><dd>Перезарядка</dd></div>
+          <div><dt><b class="guide-jog" aria-hidden="true">●</b>Касание джога</dt><dd>Очередь</dd></div>
+        </dl>
+        <div class="repair-guide"><strong>Ремонт</strong><span>Правый пэд 2 · HOT CUE / BEAT JUMP</span></div>
+        <p>Охлаждение · правый пэд 6, HOT CUE / BEAT JUMP</p>
+      </article>
+      <article class="weapon-guide">
+        <h4><span class="weapon-icon missile-icon" aria-hidden="true"></span>Ракеты</h4>
+        <p class="weapon-role">Против дронов. После захвата ракета сама догоняет цель. Сбитый дрон снимает свою метку с челнока.</p>
+        <div class="missile-sequence">
+          <div><b class="control-key">RELEASE FX</b><span>Включи радар</span></div>
+          <div><b class="lock-icon" aria-hidden="true">◎</b><span>Дождись захвата</span></div>
+          <div><b class="control-key">PLAY/PAUSE</b><span>Пуск с правой деки</span></div>
+        </div>
+        <div class="repair-guide"><strong>Ремонт радара</strong><span>Правый пэд 1 · HOT CUE</span></div>
+        <p><kbd>Q</kbd> включает радар, <kbd>1</kbd> запускает ракету.</p>
+      </article>
+    </div>
+    <p>Обе шкалы показывают нагрев. Пэды ремонта мигают при поломке, кнопки CUE — когда нужно зарядить оружие.</p>
+  </section>
+
+  </div>
+  <div class="setup-footer">
+    <button id="start">Начать вылет</button>
+  </div>
+</dialog>
+<div class="cockpit">
+  <section class="scope">
+    <div class="strip"><h2>Боевой визир</h2><strong id="mark" hidden>Челнок помечен</strong><span id="clock">00:00</span></div>
+    <div class="viewport">
+      <canvas id="view" tabindex="-1" aria-label="Боевой визир. Круг — дрон, ромб — перехватчик, шестигранник — броненосец"></canvas>
+      <div class="overlay" id="overlay">
+        <h2 id="brief">Оборона орбиты</h2>
+        <p id="objective">Отрази атаку. Дроны уязвимы для ракет, перехватчики — для пулемёта, броненосцы — для главного орудия.</p>
+        <button id="open-setup">Перед вылетом</button>
+      </div>
+    </div>
+    <div class="strip readout"><span id="event" role="status">Ожидание запуска</span><strong id="score">0 / 0</strong></div>
+  </section>
+  <aside>
+    <section class="panel telemetry">
+      <h2>Системы борта</h2>
+      <label for="hull">Корпус <output id="hull-text">100%</output></label><progress id="hull" value="100" max="100"></progress>
+      <div id="manual-panel" hidden><label for="heat">Нагрев <output id="heat-text">0%</output></label><progress id="heat" value="0" max="100"></progress>
+      <div class="buttons"><button data-command="cool">Охладить <kbd>C</kbd></button></div></div>
+    </section>
+    <section class="panel fuses" id="fuses-panel" hidden>
+      <h2>Предохранители</h2>
+      <button data-command="repair:radar"><span>Радар <kbd>5</kbd></span><small id="fuse-radar">В строю</small></button>
+      <button data-command="repair:feed"><span>Подача ленты <kbd>6</kbd></span><small id="fuse-feed">В строю</small></button>
+      <button data-command="repair:gun"><span>Главное орудие <kbd>7</kbd></span><small id="fuse-gun">В строю</small></button>
+    </section>
+  </aside>
+</div>
+<div class="loadout">
+  <section class="panel missiles" data-weapon-fuse="radar"><h2>Ракеты <output id="radar-state">Радар выкл.</output></h2>
+    <p>Сбей дрон ракетой, пока он не навёл врагов на челнок.</p><div class="buttons"><button data-command="radar">Радар <kbd>Q</kbd></button><button data-command="missile">Пуск <kbd>1</kbd></button></div>
+  </section>
+  <section class="panel belt" data-weapon-fuse="feed"><h2>Пулемёт <output id="ammo">18 / 18</output></h2>
+    <p>Держи рамку на перехватчике, пока он идёт в атаку.</p>
+    <label>Горизонталь <input type="range" id="sector" min="0" max="1" step=".001"></label>
+    <label>Вертикаль <input type="range" id="lead" min="0" max="1" step=".001"></label>
+    <div class="buttons"><button id="burst">Очередь <kbd>Пробел</kbd></button><button data-command="reload">Сменить ленту <kbd>R</kbd></button></div>
+  </section>
+  <section class="panel cannon" data-weapon-fuse="gun"><h2>Главное орудие <output id="shell">Заряжено</output></h2>
+    <p>Стреляй по броненосцу, когда он заряжает залп. Попадание срывает атаку.</p>
+    <div class="buttons"><button data-command="cannon">Выстрел <kbd>Enter</kbd></button><button data-command="gun-reload">Зарядить <kbd>F</kbd></button></div>
+    <p class="hint">Без пульта: мышь в визире или стрелки.</p>
+  </section>
+</div>
+
+<footer><small id="input-log">MIDI · ожидание подключения</small><button id="reset">Меню вылета</button></footer>
+<details class="panel mapping">
+  <summary>MIDI-клавиатура · раскладка</summary>
+  <p>Нажми «Назначить разделение», затем первую клавишу правой зоны. Слева оставь минимум 6 клавиш, справа — 12 с учётом чёрных.</p>
+  <button id="learn">Назначить разделение</button> <output id="split" role="status">MIDI 60 · C4</output>
+  <div id="notes" class="note-grid"></div>
+</details>
+</main>
+<script type="module" src="./combat-ui.mjs"></script>

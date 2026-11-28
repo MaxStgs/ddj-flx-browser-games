@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>На причале · Пульт челнока</title>
+<link rel="stylesheet" href="./style.css">
+<main>
+<header>
+  <div><p class="label">РУЧНОЕ УПРАВЛЕНИЕ / RCS</p><h1>На причале</h1><a href="./combat.html" style="color:inherit">Боевой вылет →</a></div>
+  <div class="connection"><select id="language" aria-label="Language / Язык"><option value="en">EN</option><option value="ru">RU</option></select><button id="sound" aria-pressed="false">Включить звук</button><button id="midi">Подключить DDJ‑FLX4</button><span id="midi-status" role="status">Клавиатура доступна</span></div>
+</header>
+<section class="panel mission shift" aria-labelledby="assignment">
+  <div><h2 id="assignment">Проба сопел</h2><p id="fader-warning" role="status" hidden>Перед стартом верни кроссфейдер в центр.</p><p id="brief">Проверь направление команд перед полётом.</p></div>
+  <button id="advance">Начать смену</button>
+</section>
+<div class="layout">
+  <section class="panel radar" aria-labelledby="radar-title">
+    <div class="bar"><h2 id="radar-title">Навигация</h2><span>ВИД СВЕРХУ</span></div>
+    <canvas id="scope" aria-label="Положение челнока относительно стыковочного узла"></canvas>
+    <div class="mission"><div><strong id="phase" role="status">Ожидание первого импульса</strong><p id="hint">Выровняй челнок по оси и погаси скорость перед контактом.</p></div><button id="reset">Сброс</button></div>
+  </section>
+  <aside class="panel telemetry" aria-labelledby="telemetry-title">
+    <div class="bar"><h2 id="telemetry-title">Телеметрия</h2><span id="clock">00:00</span></div>
+    <div id="metrics"></div>
+    <div class="fuel"><label for="fuel">Топливо <output id="fuel-value">100%</output></label><progress id="fuel" max="100" value="100"></progress></div>
+    <div class="capture"><h3>Допуски при контакте</h3><ul id="checks"></ul></div>
+  </aside>
+</div>
+<section class="panel controls" aria-labelledby="controls-title">
+  <div class="bar"><h2 id="controls-title">Маневровые сопла</h2><span>JOG И КРОССФЕЙДЕР</span></div>
+  <div id="decks"></div>
+  <p id="input-log">DDJ‑FLX4 · USB · левый и правый jog · кроссфейдер</p>
+</section>
+<section class="panel report" id="report" hidden>
+  <h2>Разбор рейса</h2>
+  <p id="result"></p>
+  <p id="contact"></p>
+  <h3>Последние импульсы</h3>
+  <ol id="history"></ol>
+</section>
+</main>
+<script type="module" src="./app.mjs"></script>
+</html>
