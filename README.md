@@ -79,7 +79,6 @@ With **Ship systems** enabled, the controller meters show weapon heat. Repair pa
 - `At-the-Dock.html` and `Granit.html` are the ready-to-play offline editions.
 - `dist/` contains the editable HTML, CSS, JavaScript modules, simulation logic, MIDI mappings, and audio code.
 - `test/` contains automated tests for the game logic, MIDI handling, and flight audio.
-- [Docking design](DESIGN.md) and [game design notes](GAME_DESIGN.md) describe the mechanics and design decisions.
 
 With Node.js installed, run the test suite from the project directory:
 
