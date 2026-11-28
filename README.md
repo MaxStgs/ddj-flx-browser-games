@@ -1,6 +1,6 @@
 # At the Dock & Granit
 
-**README language** · [English](README.md)
+**README language** · [English](README.md) · [Русский](README.ru.md)
 
 Two browser games turn a **Pioneer DJ DDJ-FLX4** into a shuttle cockpit. In **At the Dock**, you use short thruster burns to line up with a station and dock under strict contact limits. In **Granit**, you defend the shuttle from waves of enemies by switching between radar, missiles, a machine gun, and a main cannon.
 
